@@ -1,14 +1,15 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
 set -e
+
+name="mksls"
 
 echo "Compiling..."
 cargo build --release 2>/dev/null || (echo "Compilation failed :(" && exit 1)
 
-link="$HOME/.local/bin/mksls"
-echo "Making symlink $link"
 cd "$(dirname "$0")"
-target="$(pwd)/target/release/mksls"
-ln -s -i "$target" "$link" || (echo "Symlink creation failed :(" && exit 1)
+src="$(pwd)/target/release/$name"
+dst="$HOME/.local/bin/$name"
+cp "$src" "$dst" || (echo "Failed to copy $name to $dst :(" && exit 1)
 
-echo "mksls successfully installed!"
+echo "$name successfully installed! ($dst)"
