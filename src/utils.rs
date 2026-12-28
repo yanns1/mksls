@@ -86,7 +86,7 @@ pub fn backup<W: Write>(
             new_name = format!(
                 "{}_backup_{}",
                 file_stem.to_string_lossy(),
-                chrono::Local::now().to_rfc3339()
+                jiff::ZonedDateTime::now().strftime("%Y-%m-%dT%H:%M:%S%.f%:z"),
             );
             if let Some(extension) = link.extension() {
                 new_name.push_str(&format!(".{}", extension.to_string_lossy()));
@@ -98,7 +98,7 @@ pub fn backup<W: Write>(
                 new_name.push_str(&format!(
                     "{}_backup_{}",
                     extension.to_string_lossy(),
-                    chrono::Local::now().to_rfc3339()
+                    jiff::ZonedDateTime::now().strftime("%Y-%m-%dT%H:%M:%S%.f%:z"),
                 ));
             }
         }
