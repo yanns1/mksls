@@ -6,88 +6,110 @@
 [![docs.rs docs](https://img.shields.io/badge/docs-latest-blue?style=flat-square)](https://docs.rs/mksls)
 [![License](https://img.shields.io/badge/license-GPL%203.0-blue?style=flat-square)](https://github.com/yanns1/mksls/blob/main/LICENSE)
 
-mksls is a command-line program that makes the symlinks specified in user-defined files (see [Usecase](#usecase)).
-Unix operating systems are supported (e.g. Linux distros, MacOS), but not others (e.g. Windows).
+**mksls** is a command-line utility that creates symbolic links based on
+specifications stored in user-defined files (see [Use case](#use-case)).
+
+It supports Unix-like operating systems, such as Linux and macOS, but not Windows.
 
 ## Contents
 
-- [Usecase](#usecase)
+- [Use case](#use-case)
 - [Installation](#installation)
 - [Usage](#usage)
 - [TODO](#todo)
 
-## Usecase
+## Use case
 
-My usecase for this program is in managing my dotfiles.
-I put all the configuration files I which to version control in a custom folder (in my case ~/.dotfiles).
-I am thus free to organize things like I want instead of having to make Git directories in multiple places, or make a huge directory such as ~/.config tracked by Git with most of the stuff gitignored.
+I originally created this program to manage my dotfiles.
 
-However now, the configuration files are not at the locations they should be, thus the use of symlinks.
-All the symlinks could be made by hand, but it is interesting to automate it for at least two reasons:
+I keep all the configuration files I want to version-control in a dedicated
+directory (in my case, `~/.dotfiles`). This allows me to organize them however
+I like, without having to initialize Git repositories in multiple locations or
+track a large directory such as `~/.config`, with most of its contents excluded
+through `.gitignore`.
 
-1. You may wish to version control where the symlinks are made so that you don't have to go over the documentation of each of your tools when you setup your configs for another computer.
-1. I might be that one of the symlinks you created long ago gets deleted or overwritten by accident.
-   You find it out when you notice your tool not behaving as you thought you configured it.
-   You wonder what the cause of the issue is.
-   Maybe there is a problem with the symlink!
-   Instead of checking the expected location of the configuration file in the tool's documentation, then check whether the proper symlink is present at that location, just run mksls and it is done, whether the symlink was still there, got deleted or overwritten.
+The downside is that my configuration files are no longer located where the
+corresponding applications expect them to be. That's where symbolic links come
+in.
 
-You may wonder:
+I could create all the symlinks manually, but automating the process has at
+least two advantages:
 
-> Why install yet another program for such a simple task that I could have done with a little bit of scripting?
+1. **Everything is version-controlled.** You can keep track of where your
+   symlinks should be created, so setting up your configuration on another
+   machine doesn't require going through the documentation of every application
+   you use.
+1. **Missing or overwritten symlinks are easy to restore.** A symlink you
+   created months ago might accidentally get deleted or overwritten. You may
+   only notice when an application stops behaving as expected, and figuring out
+   why can be frustrating. Is the symlink still there? Rather than looking up the
+   expected configuration file location in the application's documentation and
+   checking whether the symlink is still in place, simply run `mksls`. It will
+   ensure that the symlink is created, whether it was already there, had been
+   deleted, or had been overwritten.
 
-You are right. In fact, my initial inspiration for my current dotfiles setup was [this article](https://shaky.sh/simple-dotfiles/) by Andrew Burgess, which has this [Bash script](https://github.com/andrew8088/dotfiles/blob/main/install/bootstrap.sh) that does almost all of what mksls does (and a bit more at the same time).
-If you prefer not installing yet another program and have a script you can easily understand and tweak to your liking, go for it.
+You might wonder:
+
+> Why install yet another program for such a simple task when a little scripting would do the job?
+
+That's a fair point! In fact, my initial inspiration for my current dotfiles
+setup was [this article](https://shaky.sh/simple-dotfiles/) by Andrew Burgess.
+It includes a [Bash script](https://github.com/andrew8088/dotfiles/blob/main/install/bootstrap.sh)
+that does almost everything mksls does, and even a little more.
+So, if you'd rather not install another program and prefer a script you can
+easily understand and adapt to your needs, go for it!
 
 ## Installation
 
-### Download the executable from the Release page
+### Download a prebuilt executable
 
-#### Prerequisites
+**Prerequisites:** None.
 
-- None
+Download the executable for your platform from the
+[GitHub Releases page](https://github.com/yanns1/mksls/releases).
 
-See <https://github.com/yanns1/mksls/releases>.
+### Install from crates.io
 
-### Download mksls from crates.io
+**Prerequisites:** Rust and Cargo must be installed.
 
-#### Prerequisites
+Run the following command in your terminal:
 
-- You need Rust installed (more specifically cargo).
-
-Run `cargo install mksls` in your terminal.
+```bash
+cargo install mksls
+```
 
 ### Build from source
 
-#### Prerequisites
+**Prerequisites:** Git, Rust and Cargo
 
-- You need Rust installed (more specifically cargo).
-- You need Git installed.
+Clone this repository, then run `./install.sh` from its root directory (you may
+need to make the script executable first).
 
-Clone this repo and run `./install.sh` from the root of the repo (you might need to give the script executable permission).
-`install.sh` builds the project using cargo then make a symlink at ~/.local/bin/mksls targetting the executable produced.
+The script builds the project using Cargo and copies the resulting executable
+at `~/.local/bin/mksls`.
 
 ## Usage
 
-Everything is explained in `mksls --help`[^1].
+The complete documentation is available through `mksls --help`[^1].
 
 ```text
 Make symlinks specified in files.
 
-This program makes the symlinks specified in files within DIR having the base FILENAME.
-A given file contains zero or more symlink specifications, where a symlink specification is a line with the following format:
+This program makes the symlinks specified in files within DIR having the base
+FILENAME. A given file contains zero or more symlink specifications, where a
+symlink specification is a line with the following format:
     <TARGET_PATH> <SYMLINK_PATH>
 Notice the space in between.
 
-There can be multiple spaces, but there needs to be at least one.
-If a path contains a space, wrap it in double quotes.
-For example, if <TARGET_PATH> contains a space, write this instead:
+There can be multiple spaces, but there needs to be at least one. If a path
+contains a space, wrap it in double quotes. For example, if <TARGET_PATH>
+contains a space, write this instead:
      "<TARGET_PATH>" <SYMLINK_PATH>
 If you have a double quote in one of the paths... Change it!
 
-By default, the program is interactive.
-If no file is found where a given symlink is about to be made, the symlink will be made.
-However, if a file is found, you will be asked to choose between:
+By default, the program is interactive. If no file is found where a given
+symlink is about to be made, the symlink will be made. However, if a file is
+found, you will be asked to choose between:
     [s]kip : Don't create the symlink and move on to the next one.
     [S]kip all : [s]kip for the current symlink and all further symlink conflicting with an existing file.
     [b]ackup : Move the existing file in BACKUP_DIR, then make the current symlink.
@@ -163,31 +185,4 @@ Note:
     - Paths in the config file should be absolute.
 ```
 
-## TODO
-
-- *Make shell completions*: Seems to cumbersome.
-
-- *Integration tests*: Cumbersome given that many uses of the app are interactive.
-  Furthermore, the codebase is relatively small, so I am rather confident in it.
-  But in case I want to do integration tests, here are useful ideas:
-
-  - Before starting to write tests, think about what is worth testing, partition
-    the input space wisely.
-  - Making the application's code more generic can help for testing (for example
-    being generic over `Read` and `Write` traits).
-    See <https://rust-cli.github.io/book/tutorial/testing.html>.
-  - [assert_fs](https://docs.rs/assert_fs/latest/assert_fs/): Filesystem fixtures
-    and assertions for testing.
-  - [assert_cmd](https://docs.rs/assert_cmd/latest/assert_cmd/): Easy command
-    initialization and assertions.
-  - [predicates](https://docs.rs/predicates/latest/predicates/): Composable
-    first-order predicate functions.
-  - [lit](https://docs.rs/lit/latest/lit/): A reusable testing tool, inspired by
-    LLVM’s lit tool. It defines a DSL for matching text outputs easily.
-    See <https://www.neilhenning.dev/posts/rust-lit/> also.
-  - [rexpect](https://docs.rs/rexpect/latest/rexpect/): Assert against the output
-    of an interactive CLI, and send input back to it. See
-    <https://www.rustadventure.dev/building-a-digital-garden-cli/clap-v4/testing-interactive-clis-with-rexpect>
-    for a simple tutorial.
-
-[^1]: In fact the full help is so detailed that you will certainly prefer the shorter version from `mksls -h` once you get the gist of it.
+[^1]: The full help output is quite detailed. Once you're familiar with the program, you'll probably prefer the shorter summary provided by `mksls -h`.
