@@ -2,6 +2,7 @@
 name = "mksls"
 version = "2.0.0"
 edition = "2024"
+rust-version = "1.85.1"
 authors = ["Yann Salmon"]
 description = "Make symlinks specified in files."
 readme = "README.md"
