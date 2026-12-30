@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-31
+
+### Changed
+
+- Bumped the Rust edition from 2021 to 2024, and set the Minimum Supported Rust
+  Version to 1.85.1.
+- Updated dependencies and did some refactoring, without breaking change.
+
 ## [2.0.0] - 2024-11-13
 
 ### Added
@@ -51,4 +59,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [1.0.0]: https://github.com/yanns1/mksls/releases/tag/v1.0.0
 [1.0.1]: https://github.com/yanns1/mksls/compare/v1.0.0...v1.0.1
 [2.0.0]: https://github.com/yanns1/mksls/compare/v1.0.1...v2.0.0
-[unreleased]: https://github.com/yanns1/mksls/compare/v2.0.0...HEAD
+[2.0.1]: https://github.com/yanns1/mksls/compare/v2.0.0...v2.0.1
+[unreleased]: https://github.com/yanns1/mksls/compare/v2.0.1...HEAD
