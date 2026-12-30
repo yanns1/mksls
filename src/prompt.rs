@@ -46,24 +46,29 @@ fn prompt_option<PO: PromptOptions>(
         io::stdout().flush()?;
         let input = get_stdin_line_input()?;
 
-        if let Some(opt) = PO::match_input(&input) {
-            return Ok(opt);
-        } else if has_help && input == help_input {
-            println!("{INDENT}----------");
-            for line in help_mess.lines() {
-                println!("{INDENT}{}", line);
+        match PO::match_input(&input) {
+            Some(opt) => {
+                return Ok(opt);
             }
-            println!("{INDENT}----------");
-        } else {
-            let mut help_key = String::from("");
-            if has_help {
-                help_key = format!(", {}", help_input);
+            _ => {
+                if has_help && input == help_input {
+                    println!("{INDENT}----------");
+                    for line in help_mess.lines() {
+                        println!("{INDENT}{}", line);
+                    }
+                    println!("{INDENT}----------");
+                } else {
+                    let mut help_key = String::from("");
+                    if has_help {
+                        help_key = format!(", {}", help_input);
+                    }
+                    println!(
+                        "{INDENT}Wrong input! Valid inputs are: {}{}. Try again.",
+                        PO::get_valid_inputs().join(", "),
+                        help_key,
+                    );
+                }
             }
-            println!(
-                "{INDENT}Wrong input! Valid inputs are: {}{}. Try again.",
-                PO::get_valid_inputs().join(", "),
-                help_key,
-            );
         }
     }
 }
