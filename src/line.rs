@@ -1,15 +1,13 @@
 //! Types and functions for parsing a line in a symlink-specification file and extracting
 //! the relevant contents.
 
-use lazy_static::lazy_static;
 use regex::Regex;
 use std::path::PathBuf;
+use std::sync::LazyLock;
 
-lazy_static! {
-    /// A regex to parse a line expected to contain a symlink specification.
-    pub static ref SLS_SPEC_RE: Regex =
-        Regex::new(r#"^\s*(?<target>[^\s"]+|"[^"]+")\s+(?<link>[^\s"]+|"[^"]+")\s*$"#).unwrap();
-}
+static SLS_SPEC_RE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r#"^\s*(?<target>[^\s"]+|"[^"]+")\s+(?<link>[^\s"]+|"[^"]+")\s*$"#).unwrap()
+});
 
 /// Ways a line expected to contain a symlink specification can be invalid.
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]

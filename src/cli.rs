@@ -1,6 +1,6 @@
 //! Everything related to the app's CLI.
 
-use clap::{crate_name, Parser};
+use clap::{Parser, crate_name};
 use crossterm::style::Stylize;
 use std::fmt::Debug;
 use std::path::PathBuf;

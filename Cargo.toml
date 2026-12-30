@@ -22,7 +22,6 @@ clap = { version = "4.5.4", features = ["derive", "cargo"] }
 confy = "0.6.1"
 crossterm = "0.27.0"
 jiff = "1.1.1"
-lazy_static = "1.4.0"
 regex = "1.10.3"
 serde = { version = "1.0.197", features = ["derive"] }
 walkdir = "2.5.0"

@@ -1,4 +1,4 @@
-use clap::{crate_name, Parser};
+use clap::{Parser, crate_name};
 use mksls::cfg::Config;
 use mksls::cli::Cli;
 use mksls::dir::error::{DirCreationFailed, DirDoesNotExist};
