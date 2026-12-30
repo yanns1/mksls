@@ -16,7 +16,6 @@ It supports Unix-like operating systems, such as Linux and macOS, but not Window
 - [Use case](#use-case)
 - [Installation](#installation)
 - [Usage](#usage)
-- [TODO](#todo)
 
 ## Use case
 
