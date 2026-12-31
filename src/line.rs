@@ -16,6 +16,10 @@ pub enum Invalid {
     NoMatch,
     /// When the line matches [`struct@SLS_SPEC_RE`] but the target of the symlink doesn't exist.
     TargetDoesNotExist,
+    /// When the line matches [`struct@SLS_SPEC_RE`] but the target's shell expansion failed.
+    TargetShellExpansionFailed,
+    /// When the line matches [`struct@SLS_SPEC_RE`] but the link's shell expansion failed.
+    LinkShellExpansionFailed,
 }
 
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -71,13 +75,25 @@ pub fn line_type(line: &str) -> LineType {
     } else {
         match SLS_SPEC_RE.captures(line) {
             Some(caps) => {
+                let target_str = if let Ok(res) = shellexpand::full(&caps["target"]) {
+                    res
+                } else {
+                    return LineType::Invalid(Invalid::TargetShellExpansionFailed);
+                };
                 let mut target = PathBuf::new();
-                target.push(&caps["target"]);
+                target.push(target_str.into_owned());
                 if !target.exists() {
                     return LineType::Invalid(Invalid::TargetDoesNotExist);
                 }
+
+                let link_str = if let Ok(res) = shellexpand::full(&caps["link"]) {
+                    res
+                } else {
+                    return LineType::Invalid(Invalid::LinkShellExpansionFailed);
+                };
                 let mut link = PathBuf::new();
-                link.push(&caps["link"]);
+                link.push(link_str.into_owned());
+
                 LineType::SlsSpec { target, link }
             }
             None => LineType::Invalid(Invalid::NoMatch),
@@ -172,7 +188,7 @@ mod tests {
                 target: None,
                 link: None,
             },
-            // target contains double quote
+            // link contains double quote
             TestCase {
                 input: String::from("/some/random/target /some/random/\"link"),
                 matches: false,
@@ -185,6 +201,13 @@ mod tests {
                 matches: false,
                 target: None,
                 link: None,
+            },
+            // with environment variables and tilde
+            TestCase {
+                input: String::from("~/$A/${B}/target $HOME/${C:-c}/link"),
+                matches: true,
+                target: Some(String::from("~/$A/${B}/target")),
+                link: Some(String::from("$HOME/${C:-c}/link")),
             },
         ];
 

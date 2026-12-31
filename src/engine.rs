@@ -153,7 +153,7 @@ impl Engine {
     /// Fails when:
     ///
     /// - `line` is of type [`line::LineType::Invalid`].
-    /// - Symlink creation faiis.
+    /// - Symlink creation fails.
     /// - Reading conflicting file/symlink fails.
     /// - Reading/writing from/to stdin/stdout fails.
     ///
@@ -177,6 +177,18 @@ impl Engine {
                     Invalid::TargetDoesNotExist => format!(
                         "Invalid line in {}, line number {}.
     The target does not exist.",
+                        sls.to_string_lossy(),
+                        line_no
+                    ),
+                    Invalid::TargetShellExpansionFailed => format!(
+                        "Invalid line in {}, line number {}.
+    The target's shell expansion failed, an environment variable was not defined.",
+                        sls.to_string_lossy(),
+                        line_no
+                    ),
+                    Invalid::LinkShellExpansionFailed => format!(
+                        "Invalid line in {}, line number {}.
+    The link's shell expansion failed, an environment variable was not defined.",
                         sls.to_string_lossy(),
                         line_no
                     ),
