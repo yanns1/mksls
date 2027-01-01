@@ -60,32 +60,15 @@ easily understand and adapt to your needs, go for it!
 
 ## Installation
 
-### Download a prebuilt executable
+There are three ways to install *mksls*:
 
-**Prerequisites:** None.
-
-Download the executable for your platform from the
-[GitHub Releases page](https://github.com/yanns1/mksls/releases).
-
-### Install from crates.io
-
-**Prerequisites:** Rust and Cargo must be installed.
-
-Run the following command in your terminal:
-
-```bash
-cargo install mksls
-```
-
-### Build from source
-
-**Prerequisites:** Git, Rust and Cargo
-
-Clone this repository, then run `./install.sh` from its root directory (you may
-need to make the script executable first).
-
-The script builds the project using Cargo and copies the resulting executable
-at `~/.local/bin/mksls`.
+1. Download a prebuilt executable for your platform from the
+   [GitHub Releases page](https://github.com/yanns1/mksls/releases),
+   and put it somewhere reachable from your PATH.
+1. Install from crates.io: `cargo install mksls`. It requires Rust and cargo to
+   be installed.
+1. Build from source: `git clone` this repository and run `cargo install --path .`
+   from the root of the repository. It requires Git, Rust, and cargo to be installed.
 
 ## Usage
 
